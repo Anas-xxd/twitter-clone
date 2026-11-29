@@ -1,8 +1,8 @@
 import express from "express";
 import { getUserById } from "../controllers/userController";
 
-const router = express.Router();
+const userRouter = express.Router();
 
-router.get("/:id", getUserById);
+userRouter.get("/:id", getUserById);
 
-export default router;
+export default userRouter;

@@ -1,5 +1,7 @@
 import express from "express";
 import feedRouter from "./routes/feedRouter";
+import userRouter from "./routes/userRouter";
+import interestRouter from "./routes/interestRouter";
 import { pool } from "./database/database";
 import { errorHandler } from "./middleware/errorHandler";
 
@@ -29,7 +31,11 @@ app.get("/api/ready", async (req, res) => {
   }
 });
 
-app.use("/api/feed", feedRouter);
+app.use("/feed", feedRouter);
+
+app.use("/user", userRouter);
+
+app.use("/interest", interestRouter);
 
 app.use(errorHandler);
 

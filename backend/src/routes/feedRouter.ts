@@ -1,8 +1,8 @@
 import express from "express";
 import { getFeed } from "../controllers/feedController";
 
-const router = express.Router();
+const feedRouter = express.Router();
 
-router.get("/", getFeed);
+feedRouter.get("/", getFeed);
 
-export default router;
+export default feedRouter;
