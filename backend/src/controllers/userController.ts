@@ -1,7 +1,12 @@
 import { pool } from "../database/database";
 
 import type { Request, Response } from "express";
-import type { UserResponse, UserPublicResponse } from "../types/user";
+import type {
+  UserResponse,
+  UserPublicResponse,
+  CreateUserInput,
+  CreateUserValidatedInput,
+} from "../types/user";
 
 export async function getUserById(req: Request, res: Response) {
   const id = req.params.id;
@@ -17,11 +22,13 @@ export async function getUserById(req: Request, res: Response) {
   return res.json(user);
 }
 
-async function getUserResponse(userId: string): Promise<UserResponse> {
+export async function getUserResponse(userId: string): Promise<UserResponse> {
   const result = await pool.query<UserResponse>(``);
 
   return result.rows[0];
 }
+
+export async function addUser(req: Request, res: Response) {}
 
 async function getUserPublicResponse(
   userId: string,

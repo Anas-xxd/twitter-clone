@@ -31,6 +31,17 @@ export type CreateUserInput = Pick<
   password: string;
 };
 
+export type CreateUserValidatedInput = Pick<
+  UserRow,
+  | "username"
+  | "first_name"
+  | "last_name"
+  | "birthdate"
+  | "email"
+  | "phone_number"
+  | "password_hash"
+>;
+
 export type UpdateUserInput = Partial<
   Pick<
     UserRow,
