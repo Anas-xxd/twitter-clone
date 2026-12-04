@@ -21,13 +21,11 @@ export type UserRow = {
 
 export type CreateUserInput = Pick<
   UserRow,
-  | "username"
-  | "first_name"
-  | "last_name"
-  | "birthdate"
-  | "email"
-  | "phone_number"
+  "username" | "birthdate" | "email"
 > & {
+  firstName: string;
+  lastName: string;
+  phoneNumber: string;
   password: string;
 };
 
@@ -43,32 +41,26 @@ export type CreateUserValidatedInput = Pick<
 >;
 
 export type UpdateUserInput = Partial<
-  Pick<
-    UserRow,
-    | "username"
-    | "first_name"
-    | "last_name"
-    | "bio"
-    | "birthdate"
-    | "avatar_url"
-    | "banner_url"
-    | "email"
-    | "phone_number"
-  >
+  Pick<UserRow, "username" | "bio" | "birthdate" | "email"> & {
+    firstName: string;
+    lastName: string;
+    avatarUrl: string | null;
+    bannerUrl: string | null;
+    phoneNumber: string | null;
+  }
 >;
 
 export type UserPublicResponse = Pick<
   UserRow,
-  | "username"
-  | "first_name"
-  | "last_name"
-  | "bio"
-  | "birthdate"
-  | "avatar_url"
-  | "banner_url"
-  | "followers_count"
-  | "following_count"
-  | "created_at"
->;
+  "username" | "bio" | "birthdate"
+> & {
+  firstName: string;
+  lastName: string;
+  avatarUrl: string | null;
+  bannerUrl: string | null;
+  followersCount: string;
+  followingCount: string;
+  createdAt: Date;
+};
 
 export type UserResponse = Omit<UserRow, "password_hash">;
