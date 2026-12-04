@@ -1,6 +1,6 @@
 import express from "express";
 import request from "supertest";
-import router from "../../src/routes/feedRouter";
+import feedRouter from "../../src/routes/feedRouter";
 import { describe, it, expect, vi } from "vitest";
 import type { Request, Response } from "express";
 import { getFeed } from "../../src/controllers/feedController";
@@ -14,7 +14,7 @@ vi.mock("../../src/controllers/feedController", () => ({
 describe("feedRouter", () => {
   it("should call getFeed when a GET request is made to /", async () => {
     const app = express();
-    app.use("/", router);
+    app.use("/", feedRouter);
 
     const response = await request(app).get("/");
 

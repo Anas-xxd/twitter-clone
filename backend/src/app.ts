@@ -31,11 +31,11 @@ app.get("/api/ready", async (req, res) => {
   }
 });
 
-app.use("/feed", feedRouter);
+app.use("/api/feed", feedRouter);
 
-app.use("/user", userRouter);
+app.use("/api/user", userRouter);
 
-app.use("/interest", interestRouter);
+app.use("/api/interest", interestRouter);
 
 app.use(errorHandler);
 
