@@ -140,12 +140,31 @@ async function createPost(
   try {
     const result = await pool.query(
       `
-      INSERT INTO posts (user_id, text_content, media_url, parent_post_id)
-      VALUES ($1, $2, $3, $4)
-      RETURNING
-        id, user_id, text_content, media_url,
-        likes_count, reposts_count, comments_count,
-        parent_post_id, created_at, updated_at;
+      WITH new_post AS (
+        INSERT INTO posts (
+          user_id, text_content, media_url, parent_post_id
+        )
+        VALUES ($1, $2, $3, $4)
+        RETURNING 
+          id, user_id, text_content, media_url, likes_count,
+          reposts_count, comments_count, parent_post_id,
+          created_at, updated_at
+      )
+
+      SELECT
+        p.id, p.user_id, p.text_content, p.media_url,
+        p.likes_count, p.reposts_count, p.comments_count,
+        p.created_at,
+
+        u.username, u.first_name, u.last_name, u.avatar_url,
+
+        FALSE AS is_liked,
+        FALSE AS is_reposted,
+        FALSE AS is_following
+
+      FROM new_post p
+      JOIN users u
+        ON p.user_id = u.id;
       `,
       [
         userId,
