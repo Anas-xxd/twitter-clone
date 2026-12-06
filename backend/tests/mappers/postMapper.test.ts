@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { mapResponse } from "../../src/mappers/postMapper";
-import type { PostFeedRow } from "../../src/types/post";
+import { mapPostResponse, mapPostInput } from "../../src/mappers/postMapper";
+import type { PostFeedRow, CreatePostInput } from "../../src/types/post";
 
-describe("mapResponse", () => {
+describe("mapPostResponse", () => {
   it("should map a database post row into an API response", () => {
     const createdAt = new Date("2026-11-23T10:00:00Z");
 
@@ -26,7 +26,7 @@ describe("mapResponse", () => {
       is_following: true,
     };
 
-    const result = mapResponse([row]);
+    const result = mapPostResponse([row]);
 
     expect(result).toHaveLength(1);
 
@@ -56,6 +56,40 @@ describe("mapResponse", () => {
   });
 
   it("should return an empty array when given no posts", () => {
-    expect(mapResponse([])).toEqual([]);
+    expect(mapPostResponse([])).toEqual([]);
+  });
+});
+
+describe("mapPostInput", () => {
+  it("should map API post input into database post fields", () => {
+    const postInput: CreatePostInput = {
+      textContent: "Hello world!",
+      mediaUrl: "https://example.com/image.jpg",
+      parentPostId: "5",
+    };
+
+    const result = mapPostInput(postInput);
+
+    expect(result).toEqual({
+      text_content: "Hello world!",
+      media_url: "https://example.com/image.jpg",
+      parent_post_id: "5",
+    });
+  });
+
+  it("should map optional fields when they are null", () => {
+    const postInput: CreatePostInput = {
+      textContent: "Hello world!",
+      mediaUrl: null,
+      parentPostId: null,
+    };
+
+    const result = mapPostInput(postInput);
+
+    expect(result).toEqual({
+      text_content: "Hello world!",
+      media_url: null,
+      parent_post_id: null,
+    });
   });
 });
