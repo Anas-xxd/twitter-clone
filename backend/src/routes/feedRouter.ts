@@ -7,9 +7,9 @@ import {
 
 const feedRouter = express.Router();
 
-feedRouter.get("/", getForYouFeed);
+feedRouter.get("/:userId", getForYouFeed);
 
-feedRouter.get("/following", getFollowingFeed);
+feedRouter.get("/:userId/following", getFollowingFeed);
 
 feedRouter.post("/", createNewPost);
 
