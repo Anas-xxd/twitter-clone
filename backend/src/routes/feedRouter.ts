@@ -1,8 +1,16 @@
 import express from "express";
-import { getFeed } from "../controllers/feedController";
+import {
+  getFollowingFeed,
+  getForYouFeed,
+  createNewPost,
+} from "../controllers/feedController";
 
 const feedRouter = express.Router();
 
-feedRouter.get("/", getFeed);
+feedRouter.get("/", getForYouFeed);
+
+feedRouter.get("/following", getFollowingFeed);
+
+feedRouter.post("/", createNewPost);
 
 export default feedRouter;

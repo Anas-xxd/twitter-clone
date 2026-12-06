@@ -11,7 +11,13 @@ export type PostRow = {
   updated_at: Date;
 };
 
-export type CreatePostInput = Pick<
+export type CreatePostInput = {
+  textContent: string;
+  mediaUrl: string | null;
+  parentPostId: string | null;
+};
+
+export type validatedCreatePostInput = Pick<
   PostRow,
   "text_content" | "media_url" | "parent_post_id"
 >;

@@ -1,6 +1,11 @@
-import type { PostFeedRow, PostResponse } from "../types/post";
+import type {
+  PostFeedRow,
+  PostResponse,
+  CreatePostInput,
+  validatedCreatePostInput,
+} from "../types/post";
 
-export function mapResponse(postFeedRow: PostFeedRow[]): PostResponse[] {
+export function mapPostResponse(postFeedRow: PostFeedRow[]): PostResponse[] {
   const posts: PostResponse[] = postFeedRow.map((row) => ({
     author: {
       authorId: row.user_id,
@@ -27,4 +32,14 @@ export function mapResponse(postFeedRow: PostFeedRow[]): PostResponse[] {
   }));
 
   return posts;
+}
+
+export function mapPostInput(
+  postInput: CreatePostInput,
+): validatedCreatePostInput {
+  return {
+    text_content: postInput.textContent,
+    media_url: postInput.mediaUrl,
+    parent_post_id: postInput.parentPostId,
+  };
 }

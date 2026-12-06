@@ -1,16 +1,42 @@
 import { pool } from "../database/database";
-import { mapResponse } from "../mappers/postMapper";
+import { mapPostInput, mapPostResponse } from "../mappers/postMapper";
 
 import type { Request, Response } from "express";
-import type { PostResponse, PostFeedRow } from "../types/post";
+import type {
+  PostResponse,
+  PostFeedRow,
+  CreatePostInput,
+  validatedCreatePostInput,
+} from "../types/post";
 
-export async function getFeed(req: Request, res: Response) {
-  const forYouFeed: PostFeedRow[] = await getForYouFeed("1");
-  const response: PostResponse[] = mapResponse(forYouFeed);
+export async function getForYouFeed(req: Request, res: Response) {
+  const forYouFeed: PostFeedRow[] = await getForYouFeedResponse("1");
+  const response: PostResponse[] = mapPostResponse(forYouFeed);
   return res.json(response);
 }
 
-async function getFollowingFeed(
+export async function getFollowingFeed(req: Request, res: Response) {
+  const followingFeed: PostFeedRow[] = await getFollowingFeedResponse("1");
+  const response: PostResponse[] = mapPostResponse(followingFeed);
+  return res.json(response);
+}
+
+export async function createNewPost(req: Request, res: Response) {
+  const userId = req.body.userId;
+  const postInput: CreatePostInput = req.body.post;
+
+  const validatedCreatePostInput: validatedCreatePostInput =
+    mapPostInput(postInput);
+  const newPost: PostFeedRow = await createPost(
+    userId,
+    validatedCreatePostInput,
+  );
+  const response: PostResponse = mapPostResponse([newPost])[0];
+
+  return res.status(201).json(response);
+}
+
+async function getFollowingFeedResponse(
   userId: string,
   lastPostDate?: Date,
   lastPostId?: number,
@@ -64,7 +90,7 @@ async function getFollowingFeed(
   return results.rows;
 }
 
-async function getForYouFeed(userId: string): Promise<PostFeedRow[]> {
+async function getForYouFeedResponse(userId: string): Promise<PostFeedRow[]> {
   const results = await pool.query<PostFeedRow>(
     `
     SELECT p.id, p.user_id, p.text_content, p.media_url, p.likes_count, 
@@ -99,4 +125,31 @@ async function getForYouFeed(userId: string): Promise<PostFeedRow[]> {
   );
 
   return results.rows;
+}
+
+async function createPost(
+  userId: string,
+  validatedCreatePostInput: validatedCreatePostInput,
+): Promise<PostFeedRow> {
+  try {
+    const result = await pool.query(
+      `
+      INSERT INTO posts (user_id, text_content, media_url, parent_post_id)
+      VALUES (?, ?, ?, ?);
+      RETURNING id, user_id, text_content, media_url, likes_count, reposts_count, comments_count, 
+        parent_post_id, created_at, updated_at;
+      `,
+      [
+        userId,
+        validatedCreatePostInput.text_content,
+        validatedCreatePostInput.media_url,
+        validatedCreatePostInput.parent_post_id,
+      ],
+    );
+
+    return result.rows[0];
+  } catch (error: any) {
+    console.error("Error creating post:", error);
+    throw error;
+  }
 }
