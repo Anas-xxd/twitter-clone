@@ -10,14 +10,20 @@ import type {
 } from "../types/post";
 
 export async function getForYouFeed(req: Request, res: Response) {
-  const forYouFeed: PostFeedRow[] = await getForYouFeedResponse("1");
+  const userId = req.params.userId as string;
+
+  const forYouFeed: PostFeedRow[] = await getForYouFeedResponse(userId);
   const response: PostResponse[] = mapPostResponse(forYouFeed);
+
   return res.json(response);
 }
 
 export async function getFollowingFeed(req: Request, res: Response) {
-  const followingFeed: PostFeedRow[] = await getFollowingFeedResponse("1");
+  const userId = req.params.userId as string;
+
+  const followingFeed: PostFeedRow[] = await getFollowingFeedResponse(userId);
   const response: PostResponse[] = mapPostResponse(followingFeed);
+
   return res.json(response);
 }
 
@@ -135,8 +141,10 @@ async function createPost(
     const result = await pool.query(
       `
       INSERT INTO posts (user_id, text_content, media_url, parent_post_id)
-      VALUES (?, ?, ?, ?);
-      RETURNING id, user_id, text_content, media_url, likes_count, reposts_count, comments_count, 
+      VALUES ($1, $2, $3, $4)
+      RETURNING
+        id, user_id, text_content, media_url,
+        likes_count, reposts_count, comments_count,
         parent_post_id, created_at, updated_at;
       `,
       [

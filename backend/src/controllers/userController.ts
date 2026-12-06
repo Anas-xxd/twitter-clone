@@ -84,7 +84,7 @@ async function createUser(user: CreateUserValidatedInput) {
       `
       INSERT INTO users (username, first_name, last_name, birthdate, 
         email, phone_number, password_hash)
-      VALUES (?,?,?,?,?,?,?);
+      VALUES ($1, $2, $3, $4, $5, $6, $7);
       `,
       [
         user.username,
