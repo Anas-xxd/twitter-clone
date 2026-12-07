@@ -50,6 +50,20 @@ export type UpdateUserInput = Partial<
   }
 >;
 
+export type UserPublicRow = Pick<
+  UserRow,
+  | "username"
+  | "first_name"
+  | "last_name"
+  | "bio"
+  | "birthdate"
+  | "avatar_url"
+  | "banner_url"
+  | "followers_count"
+  | "following_count"
+  | "created_at"
+>;
+
 export type UserPublicResponse = Pick<
   UserRow,
   "username" | "bio" | "birthdate"
