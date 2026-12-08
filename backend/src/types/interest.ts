@@ -2,8 +2,8 @@ export type InterestRow = {
   id: string;
   name: string;
   description: string;
-  created_at: string;
-  updated_at: string;
+  created_at: Date;
+  updated_at: Date;
 };
 
 export type CreateInterestInput = Pick<InterestRow, "name" | "description">;
